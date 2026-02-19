@@ -1,0 +1,33 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_style("whitegrid")
+df = pd.read_csv("train.csvgit init
+")
+df.head()
+df.info()
+df.describe()
+df.isnull().sum()
+sns.countplot(x='Survived', data=df)
+plt.title("Survival Count")
+plt.show()
+sns.countplot(x='Sex', data=df)
+plt.show()
+sns.histplot(df['Age'], kde=True)
+plt.show()
+sns.countplot(x='Sex', hue='Survived', data=df)
+plt.show()
+sns.countplot(x='Pclass', hue='Survived', data=df)
+plt.show()
+sns.boxplot(x='Survived', y='Age', data=df)
+plt.show()
+plt.figure(figsize=(10,6))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm')
+plt.show()
+sns.pairplot(df[['Survived','Pclass','Age','Fare']])
+plt.show()
+df['Fare'].skew()
+df['Fare'] = np.log1p(df['Fare'])
+sns.heatmap(df.corr(numeric_only=True), annot=True)
